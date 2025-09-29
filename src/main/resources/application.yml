@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: agenda-api
+  datasource:
+    url: jdbc:h2:mem:minhaagenda;DB_CLOSE_DELAY=-1;MODE=LEGACY
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+  jpa:
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+  h2:
+    console:
+      enabled: true
+      path: /h2
+
+server:
+  error:
+    include-message: always
+
+logging:
+  level:
+    org.hibernate.SQL: info
+
+springdoc:
+  swagger-ui:
+   path: /swagger
