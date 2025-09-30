@@ -16,6 +16,8 @@ import thiagosbarros.com.agendaapi.repository.TaskRepository;
 import thiagosbarros.com.agendaapi.service.TaskService;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -53,5 +55,11 @@ public class TaskServiceImpl implements TaskService {
     @Override
     public Page<TaskResponseDTO> search(String q, Status status, Priority priority, LocalDateTime dueFrom, LocalDateTime dueTo, Pageable pageable) {
         return null;
+    }
+
+    @Override
+    public List<TaskResponseDTO> getAll() {
+        List<Task> tasks = taskRepository.findAll();
+        return tasks.stream().map(TaskMapper::toResponse).collect(Collectors.toList());
     }
 }

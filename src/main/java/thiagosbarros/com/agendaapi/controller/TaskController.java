@@ -10,9 +10,12 @@ import thiagosbarros.com.agendaapi.dto.TaskResponseDTO;
 import thiagosbarros.com.agendaapi.dto.TaskUpdateDTO;
 import thiagosbarros.com.agendaapi.service.TaskService;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/tasks")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*")
 public class TaskController {
     private final TaskService service;
 
@@ -37,5 +40,10 @@ public class TaskController {
         return ResponseEntity.noContent().build();
     }
 
+
+    @GetMapping
+    public ResponseEntity<List<TaskResponseDTO>> getAll() {
+        return ResponseEntity.ok().body( service.getAll());
+    }
 
 }

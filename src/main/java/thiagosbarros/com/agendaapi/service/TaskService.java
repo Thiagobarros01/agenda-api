@@ -9,6 +9,7 @@ import thiagosbarros.com.agendaapi.enums.Priority;
 import thiagosbarros.com.agendaapi.enums.Status;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public interface TaskService {
     TaskResponseDTO create(TaskCreateDTO dto);
@@ -16,4 +17,6 @@ public interface TaskService {
     void delete(Long id);
     TaskResponseDTO getById(Long id);
     Page<TaskResponseDTO> search(String q, Status status, Priority priority, LocalDateTime dueFrom, LocalDateTime dueTo, Pageable pageable);
+
+    List<TaskResponseDTO> getAll();
 }
